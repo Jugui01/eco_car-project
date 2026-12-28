@@ -2,6 +2,7 @@ import yaml
 import requests
 import pandas as pd
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine import URL
 import urllib
 from pathlib import Path
 import os
@@ -77,21 +78,20 @@ def load_config_database(path="./database/config_database.yaml"):
 def connect_database():
     config = load_config_database()["db"]
 
-    conn_str = (
-        f"DRIVER={{{config['driver']}}};"
-        f"SERVER={config['server']};"
-        f"DATABASE={config['database']};"
-        f"UID={config['username']};"
-        f"PWD={config['password']};"
-        "Encrypt=yes;"
-        "TrustServerCertificate=no;"
-        "Connection Timeout=30;"
+    connection_url = URL.create(
+        drivername="postgresql+psycopg2",
+        username=config["username"],
+        password=config["password"],
+        host=config["host"],
+        port=config.get("port", 5432),
+        database=config["database"],
+        query={"sslmode": "require"}
     )
 
-    params = urllib.parse.quote_plus(conn_str)
-
     engine = create_engine(
-        f"mssql+pyodbc:///?odbc_connect={params}"
+        connection_url,
+        pool_pre_ping=True,
+        pool_recycle=300
     )
 
     return engine
