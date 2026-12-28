@@ -1,0 +1,7 @@
+db:
+  server: "best-vehicle.database.windows.net"
+  database: "free-sql-db-5395028"
+  driver: "ODBC Driver 18 for SQL Server"
+  encrypt: "yes"
+  trust_cert: "no"
+
