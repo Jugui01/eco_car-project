@@ -210,5 +210,6 @@ def bronze_fact_petrol():
         raise SystemExit #stoppe le programme
     
     
-    
-    
+#ajouter fonction test pour expérimenter les branches et pull request
+def test():
+    return("c'est un test !")
